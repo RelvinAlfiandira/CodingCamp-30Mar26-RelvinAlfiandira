@@ -1,0 +1,328 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1f2937;
+  background: #f3f4f6;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+header {
+  background: #1f2937;
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+#balance-display {
+  font-size: 1rem;
+  color: #d1fae5;
+}
+
+#balance-amount {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #6ee7b7;
+}
+
+/* ===== Main Layout ===== */
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  main {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: 320px 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  #form-section {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #list-section {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  #chart-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media (min-width: 1280px) {
+  main {
+    grid-template-columns: 320px 1fr 320px;
+    grid-template-rows: auto;
+    padding: 2rem;
+  }
+
+  #form-section  { grid-column: 1; grid-row: 1; }
+  #list-section  { grid-column: 2; grid-row: 1; }
+  #chart-section { grid-column: 3; grid-row: 1; }
+}
+
+/* ===== Section Cards ===== */
+section {
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* ===== Form ===== */
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.form-group input,
+.form-group select {
+  font-size: 14px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  color: #1f2937;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.error-msg {
+  font-size: 0.8125rem;
+  color: #ef4444;
+  min-height: 1rem;
+  display: block;
+}
+
+#transaction-form button[type="submit"] {
+  margin-top: 0.25rem;
+  padding: 0.625rem 1rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #2add17;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background: #22b213;
+}
+
+#transaction-form button[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* ===== Transaction List ===== */
+#list-section {
+  display: flex;
+  flex-direction: column;
+}
+
+#transaction-list {
+  list-style: none;
+  overflow-y: auto;
+  max-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.25rem;
+}
+
+/* Scrollbar styling */
+#transaction-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+#transaction-list::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 4px;
+}
+
+#transaction-list::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+/* Transaction items are rendered by JS — style the expected structure */
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  font-size: 14px;
+}
+
+#transaction-list li .tx-name {
+  flex: 1;
+  font-weight: 500;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#transaction-list li .tx-amount {
+  font-weight: 600;
+  color: #059669;
+  white-space: nowrap;
+}
+
+#transaction-list li .tx-category {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.category-food     { background: #fff7ed; color: #c2410c; }
+.category-transport { background: #eff6ff; color: #1d4ed8; }
+.category-fun      { background: #faf5ff; color: #7e22ce; }
+
+#transaction-list li button.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+#transaction-list li button.delete-btn:hover {
+  color: #ef4444;
+  background: #fee2e2;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  font-size: 14px;
+  color: #9ca3af;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* ===== Chart Section ===== */
+#chart-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#expense-chart {
+  max-width: 280px;
+  max-height: 280px;
+  width: 100%;
+}
+
+#chart-empty-state {
+  width: 100%;
+}
+
+/* ===== Warning Banner ===== */
+#storage-warning {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 14px;
+  padding: 0.625rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid #fde68a;
+}
+
+/* ===== Narrow viewport (320px) adjustments ===== */
+@media (max-width: 360px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  section {
+    padding: 1rem;
+  }
+}
