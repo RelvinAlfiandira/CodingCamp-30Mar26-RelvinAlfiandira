@@ -7,52 +7,139 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+
   <header>
     <h1>Expense Tracker</h1>
-    <div id="balance-display">
-      <span>Total Balance: </span>
-      <span id="balance-amount">$0.00</span>
-    </div>
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Switch to dark mode"
+      aria-pressed="false"
+    >
+      🌙 Dark Mode
+    </button>
   </header>
 
   <main>
-    <section id="form-section">
-      <h2>Add Transaction</h2>
-      <form id="transaction-form" novalidate>
-        <div class="form-group">
-          <label for="item-name">Item Name</label>
-          <input type="text" id="item-name" name="item-name" placeholder="e.g. Lunch" />
-          <span class="error-msg" id="error-name"></span>
-        </div>
-        <div class="form-group">
-          <label for="amount">Amount</label>
-          <input type="number" id="amount" name="amount" placeholder="e.g. 12.50" min="0.01" step="0.01" />
-          <span class="error-msg" id="error-amount"></span>
-        </div>
-        <div class="form-group">
-          <label for="category">Category</label>
-          <select id="category" name="category">
-            <option value="">-- Select --</option>
-            <option value="Food">Food</option>
-            <option value="Transport">Transport</option>
-            <option value="Fun">Fun</option>
-          </select>
-          <span class="error-msg" id="error-category"></span>
-        </div>
-        <button type="submit">Add</button>
-      </form>
+
+    <!-- Total Balance -->
+    <section id="balance-section" aria-labelledby="balance-heading">
+      <h2 id="balance-heading" class="sr-only">Total Balance</h2>
+      <p id="balance-display">
+        <span>Total Balance:</span>
+        <output id="balance-amount" aria-live="polite">$0.00</output>
+      </p>
     </section>
 
-    <section id="list-section">
-      <h2>Transactions</h2>
-      <ul id="transaction-list"></ul>
+    <!-- Left column: Add Transaction + Spending Limit -->
+    <div class="left-col">
+
+      <!-- Add Transaction -->
+      <section id="form-section" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add Transaction</h2>
+
+        <form id="transaction-form" novalidate>
+
+          <div class="form-group">
+            <label for="item-name">Item Name</label>
+            <input
+              type="text"
+              id="item-name"
+              name="item-name"
+              placeholder=""
+              autocomplete="off"
+              aria-describedby="error-name"
+              aria-required="true"
+            />
+            <p class="error-msg" id="error-name" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              placeholder=""
+              min="0.01"
+              step="0.01"
+              aria-describedby="error-amount"
+              aria-required="true"
+            />
+            <p class="error-msg" id="error-amount" role="alert" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select
+              id="category"
+              name="category"
+              aria-describedby="error-category"
+              aria-required="true"
+            >
+              <option value=""></option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+            <p class="error-msg" id="error-category" role="alert" aria-live="polite"></p>
+          </div>
+
+          <button type="submit">Add</button>
+
+        </form>
+      </section>
+
+      <!-- Spending Limit -->
+      <section id="limit-section" aria-labelledby="limit-heading">
+        <h2 id="limit-heading">Spending Limit</h2>
+
+        <div class="form-group">
+          <label for="limit-input">Set limit ($)</label>
+          <div class="limit-input-row">
+            <input
+              type="number"
+              id="limit-input"
+              name="limit-input"
+              placeholder="e.g. 200"
+              min="0.01"
+              step="0.01"
+              aria-describedby="error-limit"
+            />
+            <button type="button" id="set-limit-btn">Set Limit</button>
+          </div>
+          <p class="error-msg" id="error-limit" role="alert" aria-live="polite"></p>
+        </div>
+      </section>
+
+    </div><!-- /.left-col -->
+
+    <!-- Transaction List -->
+    <section id="list-section" aria-labelledby="list-heading">
+      <h2 id="list-heading">Transactions</h2>
+
+      <div class="list-controls">
+        <label for="sort-control">Sort by:</label>
+        <select id="sort-control" name="sort-control">
+          <option value="default">Default</option>
+          <option value="amount-asc">Amount (low → high)</option>
+          <option value="amount-desc">Amount (high → low)</option>
+          <option value="category-asc">Category (A–Z)</option>
+        </select>
+      </div>
+
+      <ul id="transaction-list" aria-live="polite" aria-label="Transaction list"></ul>
     </section>
 
-    <section id="chart-section">
-      <h2>Spending by Category</h2>
-      <canvas id="expense-chart"></canvas>
-      <p id="chart-empty-state" class="empty-state"></p>
+    <!-- Spending Chart -->
+    <section id="chart-section" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Spending by Category</h2>
+      <figure aria-labelledby="chart-heading">
+        <canvas id="expense-chart" role="img" aria-label="Pie chart of spending by category"></canvas>
+        <figcaption id="chart-empty-state" class="empty-state" aria-live="polite"></figcaption>
+      </figure>
     </section>
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
